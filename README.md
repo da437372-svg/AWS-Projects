@@ -107,6 +107,42 @@ echo '<h1>Hello World</h1>' | sudo tee /var/www/html/index.html
 
 # 5. Confirm the server is actively listening for web traffic on the standard HTTP port (80)
 sudo ss -ltnp | grep ':80'
+```
+##Part E- Open the webpage from a local browser
+## 🌐 Viewing Your Webpage in a Local Browser
+
+Once you have successfully started Apache and created the `index.html` file, you can view your live "Hello World" webpage from any web browser on your local computer.
+
+### Step-by-Step Instructions
+
+1. **Copy your Public IP:** Go to your AWS EC2 Dashboard, locate your running instance, and copy its **Public IPv4 address**.
+2. **Open your browser:** Open Google Chrome, Mozilla Firefox, or any browser of your choice.
+3. **Navigate to the site:** Paste the IP address into the browser's address bar and hit `Enter`. 
+   
+   Your URL should look like this:
+   `http://<YOUR_EC2_PUBLIC_IP>`
+
+---
+
+### Part F - ⚠️ Troubleshooting: If the page won't load...
+
+If your browser times out or throws an error, double-check these two common issues:
+* **Check the URL Protocol:** Ensure the URL starts with `http://` and **not** `https://`. Since we haven't configured an SSL certificate yet, an automatic redirect to `https` will cause a connection failure.
+* **Check Security Groups:** Ensure your EC2 Instance's Inbound Security Group rules explicitly allow **HTTP traffic on Port 80** from anywhere (`0.0.0.0/0`).
+
+## Part G- 🛑 Final Step: Clean Up Resources
+
+To avoid incurring unexpected charges on your AWS account, make sure to terminate your EC2 instance once you have completed this exercise.
+
+### How to Terminate Your Instance:
+1. Open the **AWS Management Console** and navigate to the **EC2 Dashboard**.
+2. Click on **Instances (running)** in the left-hand menu.
+3. Select the checkbox next to the EC2 instance you built for this exercise.
+4. Click on the **Instance state** dropdown menu at the top.
+5. Select **Terminate instance** and click **Terminate** when prompted to confirm.
+
+> ⚠️ **Warning:** Terminating an instance will permanently delete it and wipe any data stored on its temporary volumes. Ensure you are finished with the exercise before proceeding!
+
 
 
 
