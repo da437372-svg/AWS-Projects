@@ -1,5 +1,6 @@
 # AWS-Projects
-## Purpose of the Project - Launching a webpage on EC2
+
+## Purpose of the Project - This repository details the process of spinning up an EC2 instance on AWS, configuring secure network access, and deploying a standard Apache web server via the CLI
 ## Reference Architecture
 <img width="434" height="420" alt="Screenshot 2026-07-19 212202" src="https://github.com/user-attachments/assets/40231028-e6fa-40d9-b90c-6dae5bde168d" />
 
