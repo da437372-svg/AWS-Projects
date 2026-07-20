@@ -41,4 +41,72 @@ Once your EC2 instance is launched, open your local terminal (or PowerShell) and
 > 💡 **Pro Tip for Readers:** You can find your instance's **Public IP** right on your AWS EC2 Dashboard under the "Instances" tab. Common default usernames include `ec2-user` (Amazon Linux/RHEL), `ubuntu` (Ubuntu), or `rocky` (Rocky Linux).
 
 ## Part C - Access EC2 via CLI
-## Part D - Access EC2 via https
+## 🖥️ Connecting to the EC2 Instance via CLI
+
+To configure your web server, you need to establish a secure remote connection from your local computer's terminal to the EC2 instance using **SSH (Secure Shell)**. 
+
+### Prerequisites
+Before running the commands below, make sure you have:
+1. The **private key file** (`.pem`) downloaded during your EC2 instance creation.
+2. The **Public IPv4 address** of your instance (found on your AWS EC2 dashboard).
+
+### Step-by-Step Connection Guide
+
+<Sequence>
+{/* Reason: Order is critical. Changing file permissions (chmod) must happen before initiating the SSH handshake, otherwise the connection will be blocked for security reasons. */}
+  <Step title="Open your terminal and locate your key" subtitle="Step 1">
+    Open your local terminal (or PowerShell on Windows) and change directories (`cd`) to the folder where your `.pem` key file is saved.
+    ```bash
+    cd ~/Downloads
+    ```
+  </Step>
+  <Step title="Secure your private key permissions" subtitle="Step 2">
+    For security reasons, SSH will refuse to connect if your private key file is too openly accessible. Run this command to restrict its permissions so only you can read it:
+    ```bash
+    chmod 400 your-key-name.pem
+    ```
+    *(Note: Windows users using standard PowerShell can generally skip this permission step).*
+  </Step>
+  <Step title="Execute the SSH connection command" subtitle="Step 3">
+    Connect to your instance by combining your key file, the operating system's default admin username, and your instance's public IP address:
+    ```bash
+    ssh -i "your-key-name.pem" ec2-user@your-instance-public-ip
+    ```
+  </Step>
+</Sequence>
+
+### 🔍 Quick Reference: Default Usernames
+Depending on the Amazon Machine Image (AMI) you chose when launching your instance, your default login username will vary:
+*   **Amazon Linux 2023 / RHEL:** `ec2-user`
+*   **Ubuntu:** `ubuntu`
+*   **Rocky Linux:** `rocky`
+*   **CentOS:** `centos`
+
+Once connected, your terminal prompt will change to show the internal IP of the EC2 instance, indicating you are successfully logged in and ready to begin installing Apache!
+
+## Part D- Install apache in your EC2
+## 🚀 Quick Start: Deploying a Basic Apache Web Server
+
+This script automates the installation, configuration, and verification of an Apache HTTP web server on RHEL-based Linux distributions (like Red Hat, Fedora, or Rocky Linux).
+
+```bash
+# 1. Update system packages and install Apache (httpd) + wget downloader
+sudo dnf update -y
+sudo dnf install -y httpd wget
+
+# 2. Start the web server immediately and set it to launch automatically on system boot
+sudo systemctl start httpd
+sudo systemctl enable httpd
+
+# 3. Verify that the server is running and successfully configured to auto-start
+sudo systemctl status httpd --no-pager
+sudo systemctl is-enabled httpd
+
+# 4. Create a basic 'Hello World' home page in Apache's default web directory
+echo '<h1>Hello World</h1>' | sudo tee /var/www/html/index.html
+
+# 5. Confirm the server is actively listening for web traffic on the standard HTTP port (80)
+sudo ss -ltnp | grep ':80'
+
+
+## Part E - Access EC2 via https
