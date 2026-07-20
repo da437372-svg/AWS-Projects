@@ -18,30 +18,23 @@ To access and interact with the web server you will build, ensure your security 
 
 Once your EC2 instance is launched, open your local terminal (or PowerShell) and follow these steps to securely connect via SSH:
 
-<Sequence>
+### 🖥️ Connecting to the EC2 Instance via CLI
 
-  <Step title="Navigate to your private key" subtitle="Step 1">
-    * Use the `cd` command to go to the folder where your private key file (`.pem`) was downloaded (usually your Downloads folder).
-    ```bash
-    * cd ~/Downloads
-    ```
-  </Step>
-  <Step title="Restrict key file permissions" subtitle="Step 2 (Mac/Linux only)">
-    * Linux requires your private key to be locked down before you can use it. Run this command to protect your key:
-    ```bash
-    * chmod 400 your-key-name.pem
-    ```
-  </Step>
-  <Step title="Connect via SSH" subtitle="Step 3">
-    Run the SSH command using your key, the default username for your OS (e.g., `ec2-user` for Amazon Linux, `ubuntu` for Ubuntu), and your instance's Public IP.
-    ```bash
-    ssh -i "your-key-name.pem" ec2-user@your-instance-public-ip
-    ```
-  </Step>
-</Sequence>
+Follow these terminal commands sequentially to establish a secure remote connection to your running instance:
 
+```bash
+# 1. Navigate to the folder where your private key file (.pem) was downloaded
+cd ~/Downloads
+
+# 2. Restrict key file permissions so only you can read it (Required for Mac/Linux)
+chmod 400 your-key-name.pem
+
+# 3. Connect to the EC2 instance using your key, default username, and Public IP
+ssh -i "your-key-name.pem" ec2-user@your-instance-public-ip
+```
 
 > 💡 **Pro Tip for Readers:** You can find your instance's **Public IP** right on your AWS EC2 Dashboard under the "Instances" tab. Common default usernames include `ec2-user` (Amazon Linux/RHEL), `ubuntu` (Ubuntu), or `rocky` (Rocky Linux).
+
 
 ## Part C - Access EC2 via CLI
 ## 🖥️ Connecting to the EC2 Instance via CLI
@@ -55,28 +48,23 @@ Before running the commands below, make sure you have:
 
 ### Step-by-Step Connection Guide
 
-<Sequence>
-{/* Reason: Order is critical. Changing file permissions (chmod) must happen before initiating the SSH handshake, otherwise the connection will be blocked for security reasons. */}
-  <Step title="Open your terminal and locate your key" subtitle="Step 1">
-    Open your local terminal (or PowerShell on Windows) and change directories (`cd`) to the folder where your `.pem` key file is saved.
-    ```bash
-    cd ~/Downloads
-    ```
-  </Step>
-  <Step title="Secure your private key permissions" subtitle="Step 2">
-    For security reasons, SSH will refuse to connect if your private key file is too openly accessible. Run this command to restrict its permissions so only you can read it:
-    ```bash
-    chmod 400 your-key-name.pem
-    ```
-    *(Note: Windows users using standard PowerShell can generally skip this permission step).*
-  </Step>
-  <Step title="Execute the SSH connection command" subtitle="Step 3">
-    Connect to your instance by combining your key file, the operating system's default admin username, and your instance's public IP address:
-    ```bash
-    ssh -i "your-key-name.pem" ec2-user@your-instance-public-ip
-    ```
-  </Step>
-</Sequence>
+#### 1. Navigate to Your Key Folder
+Open your local terminal (or PowerShell on Windows) and change directories (`cd`) to the folder where your `.pem` key file is saved.
+```
+cd ~/Downloads
+```
+#### 2. Secure Your Private Key Permissions
+For security reasons, SSH will refuse to connect if your private key file is too openly accessible. Run this command to restrict its permissions so only you can read it:
+
+```
+chmod 400 your-key-name.pem
+```
+
+#### 3. Execute the SSH Connection
+Connect to your instance by combining your key file, the operating system's default admin username, and your instance's public IP address:
+```
+ssh -i "your-key-name.pem" ec2-user@your-instance-public-ip
+```
 
 ### 🔍 Quick Reference: Default Usernames
 Depending on the Amazon Machine Image (AMI) you chose when launching your instance, your default login username will vary:
