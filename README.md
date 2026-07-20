@@ -109,4 +109,4 @@ echo '<h1>Hello World</h1>' | sudo tee /var/www/html/index.html
 sudo ss -ltnp | grep ':80'
 
 
-## Part E - Access EC2 via https
+
