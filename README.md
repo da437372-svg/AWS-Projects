@@ -1,4 +1,4 @@
-# AWS-Projects
+# AWS Web Server Project
 
 ## Purpose of the Project - This repository details the process of spinning up an EC2 instance on AWS, configuring secure network access, and deploying a standard Apache web server via the CLI
 ## Reference Architecture
